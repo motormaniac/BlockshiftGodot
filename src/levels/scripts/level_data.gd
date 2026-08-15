@@ -1,7 +1,6 @@
 class_name LevelData
 extends Resource
 
-@export var level_name: String = ""
 ## The size of this level in cells.
 @export var grid_size: Vector2i = Vector2i.ZERO
 ## Starting position of the blue player in grid coords

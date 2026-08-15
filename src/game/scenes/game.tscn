@@ -26,7 +26,6 @@ texture_filter = 1
 script = ExtResource("1_acuhl")
 animation_enabled = false
 animation_speed_sec = 0.1
-input_mode = 0
 
 [node name="TileMapLayer" type="TileMapLayer" parent="."]
 tile_set = SubResource("TileSet_80nbo")

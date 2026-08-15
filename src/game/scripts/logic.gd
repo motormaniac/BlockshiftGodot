@@ -1,6 +1,7 @@
 class_name Logic
 extends Node2D
 
+@export var level_name: String = "example_level"
 ## The x and y margins around the grid in pixels
 @export var margin: Vector2i = Vector2i(100, 100)
 ## if false, movements are instant
@@ -71,7 +72,7 @@ class Player:
 # --------------
 
 func _ready() -> void:
-	current_level = get_level_data_from_resource("res://resources/levels/example_level.tres")
+	current_level = get_level_data_from_resource("res://resources/levels/%s.tres" % level_name)
 	load_level(current_level)
 
 

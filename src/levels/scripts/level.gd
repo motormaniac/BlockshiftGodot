@@ -67,7 +67,6 @@ func save_resource() -> void:
 	assert(level_name != "", "Level name must be set before saving.")
 
 	var level_data: LevelData = LevelData.new()
-	level_data.level_name = level_name
 	level_data.grid_size = grid_size
 	level_data.blue_start_pos = blue_start_pos
 	level_data.red_start_pos = red_start_pos
