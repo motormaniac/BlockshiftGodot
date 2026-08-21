@@ -12,7 +12,6 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_mko3p")
 script = ExtResource("2_mko3p")
-num_children = null
 
 [node name="HFlowContainer" type="HFlowContainer" parent="." unique_id=1964392273]
 layout_mode = 1
