@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3 uid="uid://ih16qpek78oi"]
+[gd_scene format=3 uid="uid://ih16qpek78oi"]
 
 [ext_resource type="Texture2D" uid="uid://br3f2x5mca56t" path="res://assets/tileset.png" id="1_0vpes"]
 [ext_resource type="Script" uid="uid://civiireel6n76" path="res://src/levels/scripts/level.gd" id="2_tnltl"]
@@ -17,7 +17,7 @@ texture = ExtResource("1_0vpes")
 [sub_resource type="TileSet" id="TileSet_01x2r"]
 sources/0 = SubResource("TileSetAtlasSource_hx7as")
 
-[node name="Level" type="TileMapLayer"]
+[node name="Level" type="TileMapLayer" unique_id=2106282273]
 texture_filter = 1
 tile_set = SubResource("TileSet_01x2r")
 collision_enabled = false

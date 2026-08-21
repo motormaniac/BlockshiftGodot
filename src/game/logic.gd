@@ -20,6 +20,7 @@ const TileColor = TileConstants.TileColor
 enum InputMode { SWITCH, SEPARATE }
 
 signal win_signal
+signal update_viewport_size(size_pixels: Vector2)
 
 ## The level data template. This is not modified during gameplay, but is used to reset the level when restarting.
 var current_level: LevelData = null
@@ -94,7 +95,8 @@ func load_level(level_data: LevelData) -> void:
 			update_list.append(cell)
 		_data.append(row)
 	tile_map.update_cells(update_list)
-	center_grid(margin)
+	# center_grid()
+	# update_viewport_size.emit(grid_size * TileConstants.CELL_SIZE)
 
 
 func update_player_select() -> void:
@@ -107,37 +109,31 @@ func update_player_select() -> void:
 		red_player.selected = false
 
 
-func create_grid(grid_size: Vector2i) -> void:
-	print("creating grid")
-	_data = []
-	var update_list: Array[GridCell] = []
-	for i in grid_size.x:
-		var row: Array[GridCell] = []
-		for j in grid_size.y:
-			var cell := GridCell.new(Vector2i(i, j), TileColor.BLANK)
-			row.append(cell)
-			update_list.append(cell)
-		_data.append(row)
-	tile_map.update_cells(update_list)
+# func create_grid(grid_size: Vector2i) -> void:
+# 	print("creating grid")
+# 	_data = []
+# 	var update_list: Array[GridCell] = []
+# 	for i in grid_size.x:
+# 		var row: Array[GridCell] = []
+# 		for j in grid_size.y:
+# 			var cell := GridCell.new(Vector2i(i, j), TileColor.BLANK)
+# 			row.append(cell)
+# 			update_list.append(cell)
+# 		_data.append(row)
+# 	tile_map.update_cells(update_list)
 
 
-## Moves the transform of Game so that all elements are centered on screen.
-## Scales the grid so that it fits within the viewport size (including margins)
-## [param margin] the horizontal and vertical margin. The margin value includes the distance on one side of the grid.
-func center_grid(margin: Vector2) -> void:
+## Expands (scales) the grid to fill the viewport while maintaining aspect ratio.
+func center_grid() -> void:
 	# consider a 1d example:
-	# grid_size * scale + 2 * margin = viewport
-	# scale = (viewport - 2 * margin) / grid_size
 	var viewport_size: Vector2 = get_viewport_rect().size
 	var grid_pixel_size: Vector2 = grid_size * TileConstants.CELL_SIZE
 	# find the scale factor required for grid_size_with_margins to equal viewport_size
-	var scale_x: float = (viewport_size.x - 2 * margin.x) / grid_pixel_size.x
-	var scale_y: float = (viewport_size.y - 2 * margin.y) / grid_pixel_size.y
+	var scale_x: float = float(viewport_size.x) / grid_pixel_size.x
+	var scale_y: float = float(viewport_size.y) / grid_pixel_size.y
 	var new_scale: float = min(scale_x, scale_y)
-	var offset: Vector2 = (viewport_size - grid_pixel_size * new_scale) / 2
 	
 	scale = Vector2i.ONE * new_scale
-	global_position = offset
 
 
 ## returns the LevelData resource at the given path
