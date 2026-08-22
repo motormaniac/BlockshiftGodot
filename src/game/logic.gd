@@ -24,6 +24,7 @@ signal update_viewport_size(size_pixels: Vector2)
 
 ## The level data template. This is not modified during gameplay, but is used to reset the level when restarting.
 var current_level: LevelData = null
+
 ## 2d array containing GridCells
 var _data: Array[Array] = []
 var blue_player: Player = null
@@ -73,12 +74,16 @@ class Player:
 # --------------
 
 func _ready() -> void:
-	current_level = get_level_data_from_resource("res://resources/levels/%s.tres" % level_name)
-	load_level(current_level)
+	LevelLoader.load_level.connect(load_new_level)
+
+
+func load_new_level(level_data: LevelData) -> void:
+	current_level = level_data
+	_load_level(current_level)
 
 
 ## Loads a level from a LevelData resource and initializes the game state.
-func load_level(level_data: LevelData) -> void:
+func _load_level(level_data: LevelData) -> void:
 	grid_size = level_data.grid_size
 	blue_player = Player.new(blue_player_sprite, TileColor.BLUE, level_data.blue_start_pos)
 	red_player = Player.new(red_player_sprite, TileColor.RED, level_data.red_start_pos)
@@ -96,7 +101,7 @@ func load_level(level_data: LevelData) -> void:
 		_data.append(row)
 	tile_map.update_cells(update_list)
 	# center_grid()
-	# update_viewport_size.emit(grid_size * TileConstants.CELL_SIZE)
+	update_viewport_size.emit(grid_size * TileConstants.CELL_SIZE)
 
 
 func update_player_select() -> void:
@@ -109,53 +114,24 @@ func update_player_select() -> void:
 		red_player.selected = false
 
 
-# func create_grid(grid_size: Vector2i) -> void:
-# 	print("creating grid")
-# 	_data = []
-# 	var update_list: Array[GridCell] = []
-# 	for i in grid_size.x:
-# 		var row: Array[GridCell] = []
-# 		for j in grid_size.y:
-# 			var cell := GridCell.new(Vector2i(i, j), TileColor.BLANK)
-# 			row.append(cell)
-# 			update_list.append(cell)
-# 		_data.append(row)
-# 	tile_map.update_cells(update_list)
-
-
 ## Expands (scales) the grid to fill the viewport while maintaining aspect ratio.
-func center_grid() -> void:
-	# consider a 1d example:
-	var viewport_size: Vector2 = get_viewport_rect().size
-	var grid_pixel_size: Vector2 = grid_size * TileConstants.CELL_SIZE
-	# find the scale factor required for grid_size_with_margins to equal viewport_size
-	var scale_x: float = float(viewport_size.x) / grid_pixel_size.x
-	var scale_y: float = float(viewport_size.y) / grid_pixel_size.y
-	var new_scale: float = min(scale_x, scale_y)
+# func center_grid() -> void:
+# 	# consider a 1d example:
+# 	var viewport_size: Vector2 = get_viewport_rect().size
+# 	var grid_pixel_size: Vector2 = grid_size * TileConstants.CELL_SIZE
+# 	# find the scale factor required for grid_size_with_margins to equal viewport_size
+# 	var scale_x: float = float(viewport_size.x) / grid_pixel_size.x
+# 	var scale_y: float = float(viewport_size.y) / grid_pixel_size.y
+# 	var new_scale: float = min(scale_x, scale_y)
 	
-	scale = Vector2i.ONE * new_scale
-
-
-## returns the LevelData resource at the given path
-## [param path] = the path to the LevelData resource
-func get_level_data_from_resource(path: String) -> LevelData:
-	var level_resource: Resource = ResourceLoader.load(path, "LevelData")
-	assert(level_resource is LevelData, "Resource at path '%s' is not a LevelData resource" % path)
-
-	var test_data: Array[Array] = level_resource.data
-	for i in test_data.size():
-		test_data[i] = test_data[i] as Array[GridCell]
-		assert(test_data[i] is Array[GridCell], "Row %d of level data is not an Array[GridCell]" % i)
-	print("\n".join(test_data))
-
-	return level_resource as LevelData
+# 	scale = Vector2i.ONE * new_scale
 
 
 # -----------
 # Game Loop
 # ----------
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	poll_input()
 
 
@@ -206,7 +182,7 @@ func detect_win():
 ## Switching players does not trigger a disabled input, but you cannot switch while animation is happening
 func poll_input() -> void:
 	if Input.is_action_just_pressed("restart"):
-		load_level(current_level)
+		_load_level(current_level)
 	
 	if not input_active:
 		return

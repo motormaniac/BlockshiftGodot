@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://dpeqlpjk6im4e"]
+
+[ext_resource type="Script" uid="uid://o2duc776u3o5" path="res://src/scene_manager/scene_container.gd" id="1_72k7i"]
+[ext_resource type="PackedScene" uid="uid://blsuxjstdrb8o" path="res://src/game_ui/game_ui.tscn" id="2_cldcy"]
+[ext_resource type="PackedScene" uid="uid://xi3lkod13p1i" path="res://src/level_select/level_select.tscn" id="3_581su"]
+
+[node name="SceneManager" type="Node" unique_id=1850650826]
+script = ExtResource("1_72k7i")
+
+[node name="GameUI" parent="." unique_id=2056831729 instance=ExtResource("2_cldcy")]
+
+[node name="LevelSelect" parent="." unique_id=2023491641 instance=ExtResource("3_581su")]

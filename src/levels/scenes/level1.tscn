@@ -1,0 +1,27 @@
+[gd_scene format=4 uid="uid://b1y8vbmsm582s"]
+
+[ext_resource type="Texture2D" uid="uid://br3f2x5mca56t" path="res://assets/tileset.png" id="1_4v25a"]
+[ext_resource type="Script" uid="uid://civiireel6n76" path="res://src/levels/scripts/level.gd" id="2_l4k6t"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_hx7as"]
+texture = ExtResource("1_4v25a")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+5:0/0 = 0
+6:0/0 = 0
+7:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_01x2r"]
+sources/0 = SubResource("TileSetAtlasSource_hx7as")
+
+[node name="Level" type="TileMapLayer" unique_id=2106282273]
+texture_filter = 1
+tile_map_data = PackedByteArray("AAAAAAAAAAAGAAAAAAAAAAEAAAABAAAAAAAAAAIAAAABAAAAAAABAAIAAAABAAAAAAACAAIAAAAEAAAAAAACAAEAAAABAAAAAAACAAAAAAABAAAAAAABAAAAAAABAAAAAAABAAEAAAABAAAAAAAAAAMAAAAAAAAAAAABAAMAAAAAAAAAAAACAAMAAAAAAAAAAAAAAAQAAAAHAAAAAAABAAQAAAABAAAAAAACAAQAAAABAAAAAAACAAUAAAABAAAAAAACAAYAAAAFAAAAAAABAAYAAAABAAAAAAAAAAYAAAABAAAAAAAAAAUAAAABAAAAAAABAAUAAAABAAAAAAA=")
+tile_set = SubResource("TileSet_01x2r")
+collision_enabled = false
+navigation_enabled = false
+script = ExtResource("2_l4k6t")
+level_name = "level1"

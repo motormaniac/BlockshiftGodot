@@ -1,15 +1,17 @@
 [gd_scene format=3 uid="uid://blsuxjstdrb8o"]
 
 [ext_resource type="PackedScene" uid="uid://mojxtn5nqiob" path="res://src/game/game.tscn" id="1_3h5ee"]
+[ext_resource type="Theme" uid="uid://b1qkpnki5dqlp" path="res://resources/ui/ui_theme.tres" id="1_6kojf"]
 [ext_resource type="Script" uid="uid://c3cjk8m4hj5e0" path="res://src/game_ui/game_ui.gd" id="1_gxvvd"]
 
-[node name="Control" type="Control" unique_id=2056831729]
+[node name="GameUI" type="Control" unique_id=2056831729]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("1_6kojf")
 script = ExtResource("1_gxvvd")
 
 [node name="AspectRatioContainer" type="AspectRatioContainer" parent="." unique_id=39376159]
@@ -34,3 +36,16 @@ size_2d_override_stretch = true
 render_target_update_mode = 4
 
 [node name="Game" parent="AspectRatioContainer/SubViewportContainer/SubViewport" unique_id=187006846 instance=ExtResource("1_3h5ee")]
+
+[node name="TopLeft" type="Control" parent="." unique_id=807608183]
+layout_mode = 1
+offset_left = 20.0
+offset_top = 20.0
+
+[node name="Button" type="Button" parent="TopLeft" unique_id=1180041014]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+theme_type_variation = &"LevelSelectButton"
+text = "<"

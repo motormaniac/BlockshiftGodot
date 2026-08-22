@@ -1,0 +1,102 @@
+[gd_resource type="Resource" script_class="LevelData" format=3]
+
+[ext_resource type="Script" path="res://src/game/grid_cell.gd" id="1_nvddv"]
+[ext_resource type="Script" path="res://src/levels/scripts/level_data.gd" id="2_6yuri"]
+
+[sub_resource type="Resource" id="Resource_a2ghr"]
+script = ExtResource("1_nvddv")
+color = 2
+
+[sub_resource type="Resource" id="Resource_tdr2p"]
+script = ExtResource("1_nvddv")
+grid_pos = Vector2i(0, 1)
+
+[sub_resource type="Resource" id="Resource_olam1"]
+script = ExtResource("1_nvddv")
+grid_pos = Vector2i(0, 2)
+
+[sub_resource type="Resource" id="Resource_wlgs3"]
+script = ExtResource("1_nvddv")
+grid_pos = Vector2i(0, 3)
+color = 0
+
+[sub_resource type="Resource" id="Resource_opvt0"]
+script = ExtResource("1_nvddv")
+grid_pos = Vector2i(0, 4)
+color = 3
+
+[sub_resource type="Resource" id="Resource_5ck0i"]
+script = ExtResource("1_nvddv")
+grid_pos = Vector2i(0, 5)
+
+[sub_resource type="Resource" id="Resource_oscbe"]
+script = ExtResource("1_nvddv")
+grid_pos = Vector2i(0, 6)
+
+[sub_resource type="Resource" id="Resource_600kl"]
+script = ExtResource("1_nvddv")
+grid_pos = Vector2i(1, 0)
+
+[sub_resource type="Resource" id="Resource_dange"]
+script = ExtResource("1_nvddv")
+grid_pos = Vector2i(1, 1)
+
+[sub_resource type="Resource" id="Resource_uqv6w"]
+script = ExtResource("1_nvddv")
+grid_pos = Vector2i(1, 2)
+
+[sub_resource type="Resource" id="Resource_wik2b"]
+script = ExtResource("1_nvddv")
+grid_pos = Vector2i(1, 3)
+color = 0
+
+[sub_resource type="Resource" id="Resource_hi6qv"]
+script = ExtResource("1_nvddv")
+grid_pos = Vector2i(1, 4)
+
+[sub_resource type="Resource" id="Resource_v3v6o"]
+script = ExtResource("1_nvddv")
+grid_pos = Vector2i(1, 5)
+
+[sub_resource type="Resource" id="Resource_bqs8c"]
+script = ExtResource("1_nvddv")
+grid_pos = Vector2i(1, 6)
+
+[sub_resource type="Resource" id="Resource_v661v"]
+script = ExtResource("1_nvddv")
+grid_pos = Vector2i(2, 0)
+
+[sub_resource type="Resource" id="Resource_7j3ch"]
+script = ExtResource("1_nvddv")
+grid_pos = Vector2i(2, 1)
+
+[sub_resource type="Resource" id="Resource_yw5v4"]
+script = ExtResource("1_nvddv")
+grid_pos = Vector2i(2, 2)
+color = 2
+is_flag = true
+
+[sub_resource type="Resource" id="Resource_6gcnm"]
+script = ExtResource("1_nvddv")
+grid_pos = Vector2i(2, 3)
+color = 0
+
+[sub_resource type="Resource" id="Resource_vy3wh"]
+script = ExtResource("1_nvddv")
+grid_pos = Vector2i(2, 4)
+
+[sub_resource type="Resource" id="Resource_50w67"]
+script = ExtResource("1_nvddv")
+grid_pos = Vector2i(2, 5)
+
+[sub_resource type="Resource" id="Resource_q5jbi"]
+script = ExtResource("1_nvddv")
+grid_pos = Vector2i(2, 6)
+color = 3
+is_flag = true
+
+[resource]
+script = ExtResource("2_6yuri")
+grid_size = Vector2i(3, 7)
+red_start_pos = Vector2i(0, 4)
+data = Array[Array]([Array[ExtResource("1_nvddv")]([SubResource("Resource_a2ghr"), SubResource("Resource_tdr2p"), SubResource("Resource_olam1"), SubResource("Resource_wlgs3"), SubResource("Resource_opvt0"), SubResource("Resource_5ck0i"), SubResource("Resource_oscbe")]), Array[ExtResource("1_nvddv")]([SubResource("Resource_600kl"), SubResource("Resource_dange"), SubResource("Resource_uqv6w"), SubResource("Resource_wik2b"), SubResource("Resource_hi6qv"), SubResource("Resource_v3v6o"), SubResource("Resource_bqs8c")]), Array[ExtResource("1_nvddv")]([SubResource("Resource_v661v"), SubResource("Resource_7j3ch"), SubResource("Resource_yw5v4"), SubResource("Resource_6gcnm"), SubResource("Resource_vy3wh"), SubResource("Resource_50w67"), SubResource("Resource_q5jbi")])])
