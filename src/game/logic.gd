@@ -144,10 +144,10 @@ func get_cell(grid_pos: Vector2i) -> GridCell:
 func move_player(player: Player, dir: Vector2i) -> void:
 	var current_pos := player.grid_pos
 	var updated_cells: Array[GridCell] = []
-	## keep increasing current_pos until it hits a wall
+	# keep increasing current_pos until it hits a wall
 	while true:
 		var next_pos: Vector2i = current_pos + dir
-		## If player collides with the size bounds of the world
+		# If player collides with the size bounds of the world
 		if (next_pos.x < 0 or next_pos.x >= grid_size.x
 			or next_pos.y < 0 or next_pos.y >= grid_size.y):
 			break
@@ -155,16 +155,23 @@ func move_player(player: Player, dir: Vector2i) -> void:
 		var next_cell := get_cell(next_pos)
 		if next_cell.color == TileColor.WALL:
 			break
-		## If player collides with the opposite color
+		# When player collides with breakable tile, stop motion and change the breakable tile to a blank tile
+		if next_cell.color == TileColor.BREAKABLE:
+			next_cell.color = TileColor.BLANK
+			updated_cells.append(next_cell)
+			break
+		# If player collides with the opposite color
 		if ((player.color == TileColor.BLUE and next_cell.color == TileColor.RED)
 			or (player.color == TileColor.RED and next_cell.color == TileColor.BLUE)):
 			break
 		
-		## fill current cell with color
+		# Player is not stopped, so it will pass through the next cell.
+		# Change the next cell's color to the player's color
+		if next_cell.color != player.color and next_cell.color != TileColor.NO_COLOR:
+			next_cell.color = player.color
+			updated_cells.append(next_cell)
+
 		current_pos = next_pos
-		var current_cell := get_cell(current_pos)
-		current_cell.color = player.color
-		updated_cells.append(current_cell)
 	player.grid_pos = current_pos
 	tile_map.update_cells(updated_cells)
 	detect_win()

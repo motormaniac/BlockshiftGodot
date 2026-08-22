@@ -24,6 +24,26 @@ config/icon="res://icon.svg"
 LevelLoader="*uid://wws7w5rggkqd"
 EventBus="*uid://drtkxsv1mqf31"
 
+[debug]
+
+gdscript/warnings/shadowed_variable=0
+gdscript/warnings/shadowed_variable_base_class=0
+gdscript/warnings/shadowed_global_identifier=0
+gdscript/warnings/untyped_declaration=1
+gdscript/warnings/unsafe_property_access=1
+gdscript/warnings/unsafe_method_access=1
+gdscript/warnings/unsafe_call_argument=1
+gdscript/warnings/missing_await=1
+
+[file_customization]
+
+folder_colors={
+"res://resources/levels/": "blue",
+"res://src/game/": "red",
+"res://src/level_select/": "orange",
+"res://src/levels/": "blue"
+}
+
 [input]
 
 switch_player={
@@ -86,3 +106,4 @@ undo={
 
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
+environment/defaults/default_clear_color=Color(0.10872077, 0.10872077, 0.10872073, 1)

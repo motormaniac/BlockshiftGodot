@@ -1,0 +1,13 @@
+[gd_scene format=4 uid="uid://c56yluxidttfn"]
+
+[ext_resource type="TileSet" uid="uid://chti71uwe5l4b" path="res://src/levels/level_edit_tile_set.tres" id="1_renn5"]
+[ext_resource type="Script" uid="uid://civiireel6n76" path="res://src/levels/level.gd" id="2_o6hb0"]
+
+[node name="Level" type="TileMapLayer" unique_id=2106282273]
+texture_filter = 1
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAADAAAAAAAAAAAAAAACAAMAAAAIAAAAAAADAAMAAAAJAAAAAAABAAMAAAAAAAAAAAACAAQAAAAAAAAAAAABAAQAAAAAAAAAAAAAAAIAAAAGAAAAAAABAAUAAAAHAAAAAAA=")
+tile_set = ExtResource("1_renn5")
+collision_enabled = false
+navigation_enabled = false
+script = ExtResource("2_o6hb0")
+level_name = "level5"

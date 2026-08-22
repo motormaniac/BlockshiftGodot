@@ -1,0 +1,85 @@
+[gd_resource type="Resource" script_class="LevelData" format=3]
+
+[ext_resource type="Script" path="res://src/game/grid_cell.gd" id="1_3t06t"]
+[ext_resource type="Script" path="res://src/levels/level_data.gd" id="2_2hrbm"]
+
+[sub_resource type="Resource" id="Resource_8y6dv"]
+script = ExtResource("1_3t06t")
+color = 3
+is_flag = true
+
+[sub_resource type="Resource" id="Resource_yerog"]
+script = ExtResource("1_3t06t")
+grid_pos = Vector2i(0, 1)
+
+[sub_resource type="Resource" id="Resource_qrpxn"]
+script = ExtResource("1_3t06t")
+grid_pos = Vector2i(0, 2)
+
+[sub_resource type="Resource" id="Resource_0cmk6"]
+script = ExtResource("1_3t06t")
+grid_pos = Vector2i(0, 3)
+
+[sub_resource type="Resource" id="Resource_nmvdv"]
+script = ExtResource("1_3t06t")
+grid_pos = Vector2i(1, 0)
+color = 0
+
+[sub_resource type="Resource" id="Resource_hmw0o"]
+script = ExtResource("1_3t06t")
+grid_pos = Vector2i(1, 1)
+color = 0
+
+[sub_resource type="Resource" id="Resource_3uspl"]
+script = ExtResource("1_3t06t")
+grid_pos = Vector2i(1, 2)
+color = 0
+
+[sub_resource type="Resource" id="Resource_q3pwb"]
+script = ExtResource("1_3t06t")
+grid_pos = Vector2i(1, 3)
+color = 3
+
+[sub_resource type="Resource" id="Resource_ckh43"]
+script = ExtResource("1_3t06t")
+grid_pos = Vector2i(2, 0)
+
+[sub_resource type="Resource" id="Resource_kfrtj"]
+script = ExtResource("1_3t06t")
+grid_pos = Vector2i(2, 1)
+
+[sub_resource type="Resource" id="Resource_l6b0x"]
+script = ExtResource("1_3t06t")
+grid_pos = Vector2i(2, 2)
+color = 2
+is_flag = true
+
+[sub_resource type="Resource" id="Resource_i7t1b"]
+script = ExtResource("1_3t06t")
+grid_pos = Vector2i(2, 3)
+
+[sub_resource type="Resource" id="Resource_y2qnn"]
+script = ExtResource("1_3t06t")
+grid_pos = Vector2i(3, 0)
+color = 2
+
+[sub_resource type="Resource" id="Resource_82j1x"]
+script = ExtResource("1_3t06t")
+grid_pos = Vector2i(3, 1)
+color = 0
+
+[sub_resource type="Resource" id="Resource_u4rqk"]
+script = ExtResource("1_3t06t")
+grid_pos = Vector2i(3, 2)
+color = 0
+
+[sub_resource type="Resource" id="Resource_r6lnu"]
+script = ExtResource("1_3t06t")
+grid_pos = Vector2i(3, 3)
+
+[resource]
+script = ExtResource("2_2hrbm")
+grid_size = Vector2i(4, 4)
+blue_start_pos = Vector2i(3, 0)
+red_start_pos = Vector2i(1, 3)
+data = Array[Array]([Array[ExtResource("1_3t06t")]([SubResource("Resource_8y6dv"), SubResource("Resource_yerog"), SubResource("Resource_qrpxn"), SubResource("Resource_0cmk6")]), Array[ExtResource("1_3t06t")]([SubResource("Resource_nmvdv"), SubResource("Resource_hmw0o"), SubResource("Resource_3uspl"), SubResource("Resource_q3pwb")]), Array[ExtResource("1_3t06t")]([SubResource("Resource_ckh43"), SubResource("Resource_kfrtj"), SubResource("Resource_l6b0x"), SubResource("Resource_i7t1b")]), Array[ExtResource("1_3t06t")]([SubResource("Resource_y2qnn"), SubResource("Resource_82j1x"), SubResource("Resource_u4rqk"), SubResource("Resource_r6lnu")])])

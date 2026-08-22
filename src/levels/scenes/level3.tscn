@@ -1,0 +1,14 @@
+[gd_scene format=4 uid="uid://bjf8s2aj0p1lg"]
+
+[ext_resource type="TileSet" uid="uid://chti71uwe5l4b" path="res://src/levels/level_edit_tile_set.tres" id="1_bhbmg"]
+[ext_resource type="Script" uid="uid://civiireel6n76" path="res://src/levels/level.gd" id="2_ij2w5"]
+
+[node name="Level" type="TileMapLayer" unique_id=2106282273]
+texture_filter = 1
+rotation = -0.0014308998
+tile_map_data = PackedByteArray("AAABAAAAAAAGAAAAAAAAAAAAAAAIAAAAAAAEAAMAAAAJAAAAAAACAAMAAAAAAAAAAAAEAAAAAAAAAAAAAAADAAIAAAAAAAAAAAADAAMAAAAAAAAAAAACAAIAAAAHAAAAAAA=")
+tile_set = ExtResource("1_bhbmg")
+collision_enabled = false
+navigation_enabled = false
+script = ExtResource("2_ij2w5")
+level_name = "level3"
